@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Detailed J5 EV simple daily interest analysis for every payment.">
+  <title>Interest Analysis — J5 Finance</title>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./finance-data.js" defer></script>
+  <script src="./finance-engine.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body data-page="analysis">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="J5 Finance home"><span class="brand-mark">J5</span><span><span class="brand-name">Jaecoo J5 EV</span><span class="brand-caption">Ownership finance</span></span></a>
+      <nav class="desktop-nav" id="desktopNav" aria-label="Main navigation"></nav>
+      <div class="topbar-meta"><span class="live-dot"></span><span>Interest analysis</span></div>
+    </header>
+    <main>
+      <section class="page-heading">
+        <div><div class="eyebrow">Simple daily interest</div><h1>Interest analysis</h1><p class="lede">A transparent calculation for every payment, using opening principal × 7.5% × elapsed days ÷ 365. Interest is never capitalized into principal.</p></div>
+        <div class="as-of" id="asOfDate">—</div>
+      </section>
+
+      <section class="metric-grid" aria-label="Interest summary">
+        <article class="metric-card"><div class="metric-label">Annual rate</div><div class="metric-value cyan" id="interestRate">—</div><div class="metric-note">Effective retrospectively from 18 May 2026</div></article>
+        <article class="metric-card"><div class="metric-label">Remaining principal</div><div class="metric-value" id="principalValue">—</div><div class="metric-note">After all recorded payments</div></article>
+        <article class="metric-card"><div class="metric-label">Accumulated interest</div><div class="metric-value" id="interestValue">—</div><div class="metric-note">Simple daily interest</div></article>
+        <article class="metric-card"><div class="metric-label">Total outstanding</div><div class="metric-value" id="outstandingValue">—</div><div class="metric-note">Principal plus accumulated interest</div></article>
+      </section>
+
+      <section class="card section-gap">
+        <div class="card-head"><div><h2>Payment-by-payment calculation</h2><p class="card-description" style="margin:6px 0 0">Days are counted from the interest start date or previous payment date. Payments before 18 May have no interest period.</p></div><span class="pill cyan-pill">18 May 2026 start</span></div>
+        <div class="note" style="margin-bottom:16px"><strong id="formulaRate">7.5% ÷ 365</strong> · <span id="formulaText">Simple daily interest</span></div>
+        <div class="table-wrap mobile-cards">
+          <table class="analysis-table">
+            <thead><tr><th>Date</th><th>Opening balance</th><th>Days</th><th>Interest</th><th>Closing balance</th><th>Cumulative interest</th><th>Payment</th></tr></thead>
+            <tbody id="analysisRows"></tbody>
+          </table>
+        </div>
+        <div class="table-foot"><span><span id="paymentCount">—</span> recorded payment rows</span><span>Interest is added to the outstanding total only; it does not increase principal.</span></div>
+      </section>
+
+      <section class="card section-gap">
+        <div class="card-head"><div><div class="subheading">Separate record</div><h2>Hypothec interest from 1 October</h2><p class="card-description" style="margin:6px 0 0">This is an informational view of the same principal during a shorter period. It uses the shared 7.5% rate and is excluded from total outstanding to prevent double-counting.</p></div><span class="pill">Not added to total</span></div>
+        <div class="metric-grid" style="margin:0 0 16px">
+          <article class="metric-card"><div class="metric-label">1 Oct opening principal</div><div class="metric-value" id="hypothecStartPrincipal">—</div><div class="metric-note">After payments before 1 October</div></article>
+          <article class="metric-card"><div class="metric-label">Principal after later payments</div><div class="metric-value" id="hypothecPrincipal">—</div><div class="metric-note">Separate hypothec ledger</div></article>
+          <article class="metric-card"><div class="metric-label">Hypothec interest</div><div class="metric-value" id="hypothecInterest">—</div><div class="metric-note">Displayed separately; excluded above</div></article>
+          <article class="metric-card"><div class="metric-label">Rate</div><div class="metric-value cyan" id="hypothecRate">7.5%</div><div class="metric-note">Same central rate configuration</div></article>
+        </div>
+        <div class="table-wrap mobile-cards">
+          <table class="analysis-table">
+            <thead><tr><th>Date</th><th>Opening balance</th><th>Days</th><th>Interest</th><th>Closing balance</th><th>Cumulative interest</th><th>Payment</th></tr></thead>
+            <tbody id="hypothecRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">J5 Finance · Interest rates and payment records come from one shared configuration.</footer>
+  </div>
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation"></nav>
+</body>
+</html>
