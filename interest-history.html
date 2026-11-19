@@ -416,7 +416,7 @@
       <section class="hero">
         <div class="eyebrow">Interest Ledger</div>
         <h1>Interest history with a clearer read.</h1>
-        <div class="hero-sub">Track when interest started, how each payment affected the balance, and what is still due with accrued interest as of Thursday, October 29, 2026.</div>
+        <div class="hero-sub">Track when interest started, how each payment affected the balance, and what is still due with accrued interest as of Thursday, November 19, 2026.</div>
       </section>
 
       <section class="details-grid">
@@ -450,6 +450,15 @@
           <div class="value" id="totalDueWithInterest">$0</div>
           <div class="subvalue" id="totalDueWithInterestNote">Remaining balance plus accrued interest as of today.</div>
         </div>
+      </section>
+
+      <section class="history-card" aria-labelledby="hypothecTitle">
+        <div class="section-head">
+          <div class="section-title" id="hypothecTitle">Separate Hypothec Interest Record</div>
+          <div class="section-meta">7% p.a. · From 1 Oct 2026</div>
+        </div>
+        <p class="hero-sub" style="margin:0 0 18px">This is a separate simple-interest record. The original 6.25% interest timeline above remains unchanged. The 1 October principal was $9,850; payments of $3,000 on 29 October, $1,100 on 17 November, and $700 on 19 November reduce it to $5,050.</p>
+        <ul class="history-list" id="hypothecHistoryList"></ul>
       </section>
 
       <section class="history-card">
@@ -487,12 +496,17 @@
     { date: "13 Sep 2026", amount: 500, type: "Down Payment", status: "Paid" },
     { date: "17 Sep 2026", amount: 1000, type: "Down Payment", status: "Paid" },
     { date: "29 Oct 2026", amount: 3000, type: "Down Payment", status: "Paid" },
+    { date: "16 Nov 2026", amount: 1700, type: "Down Payment", status: "Paid" },
+    { date: "17 Nov 2026", amount: 1100, type: "Down Payment", status: "Paid" },
+    { date: "19 Nov 2026", amount: 700, type: "Down Payment", status: "Paid" },
   ];
 
   const TOTAL = 37000;
   const INTEREST_RATE = 0.0625;
   const INTEREST_START_DATE = new Date(2026, 4, 18, 12, 0, 0);
-  const TODAY = new Date(2026, 9, 29, 12, 0, 0);
+  const TODAY = new Date(2026, 10, 19, 12, 0, 0);
+  const HYPOTHEC_RATE = 0.07;
+  const HYPOTHEC_START_DATE = new Date(2026, 9, 1, 12, 0, 0);
 
   function fmt(n) {
     return Math.round(n).toLocaleString('en-AU');
@@ -610,6 +624,46 @@
     return totalInterest;
   }
 
+  function buildHypothecTimeline(payments) {
+    let balance = Math.max(0, TOTAL - payments
+      .filter(payment => parseDate(payment.date) < HYPOTHEC_START_DATE)
+      .reduce((sum, payment) => sum + payment.amount, 0));
+    let anchorDate = HYPOTHEC_START_DATE;
+    const timeline = [];
+
+    payments.filter(payment => parseDate(payment.date) >= HYPOTHEC_START_DATE).forEach(payment => {
+      const paymentDate = parseDate(payment.date);
+      const days = diffDays(anchorDate, paymentDate);
+      const interest = balance * HYPOTHEC_RATE / 365 * days;
+      timeline.push({
+        date: payment.date,
+        detail: 'Hypothec interest at 7% p.a. · Principal $' + fmt(balance) + ' to $' + fmt(Math.max(0, balance - payment.amount)),
+        balance: Math.max(0, balance - payment.amount),
+        interest,
+        change: '-$' + fmt(payment.amount),
+        formula: days > 0
+          ? '$' + fmt(balance) + ' x 0.07 / 365 x ' + days + ' days = $' + interest.toFixed(2)
+          : 'No interest charged on the start date.',
+      });
+      balance = Math.max(0, balance - payment.amount);
+      anchorDate = paymentDate;
+    });
+
+    const daysToToday = diffDays(anchorDate, TODAY);
+    if (daysToToday > 0) {
+      const interestToToday = balance * HYPOTHEC_RATE / 365 * daysToToday;
+      timeline.push({
+        date: '19 Nov 2026',
+        detail: 'Hypothec interest accrued since the last payment · Principal balance $' + fmt(balance),
+        balance,
+        interest: interestToToday,
+        change: '$0',
+        formula: '$' + fmt(balance) + ' x 0.07 / 365 x ' + daysToToday + ' days = $' + interestToToday.toFixed(2),
+      });
+    }
+    return timeline;
+  }
+
   function render() {
     const payments = [...PAYMENTS].sort((a, b) => parseDate(a.date) - parseDate(b.date));
     const totalPaid = payments.reduce((sum, payment) => sum + payment.amount, 0);
@@ -617,6 +671,7 @@
     const monthlyInterest = remainingBalance * INTEREST_RATE / 12;
     const dailyInterest = remainingBalance * INTEREST_RATE / 365;
     const timeline = buildInterestTimeline(payments);
+    const hypothecTimeline = buildHypothecTimeline(payments);
     const totalInterestToPay = calculateTotalInterestToPay(payments);
     const totalDueWithInterest = remainingBalance + totalInterestToPay;
 
@@ -625,10 +680,10 @@
     document.getElementById('totalInterestToPay').textContent = '$' + totalInterestToPay.toFixed(2);
     document.getElementById('totalDueWithInterest').textContent = '$' + totalDueWithInterest.toFixed(2);
     document.getElementById('totalInterestToPayNote').textContent = remainingBalance > 0
-      ? 'If the remaining balance is cleared on 29 Oct 2026.'
+      ? 'If the remaining balance is cleared on 19 Nov 2026.'
       : 'The remaining balance is already zero.';
     document.getElementById('totalDueWithInterestNote').textContent = remainingBalance > 0
-      ? '$' + remainingBalance.toFixed(2) + ' remaining + $' + totalInterestToPay.toFixed(2) + ' interest on 29 Oct 2026.'
+      ? '$' + remainingBalance.toFixed(2) + ' remaining + $' + totalInterestToPay.toFixed(2) + ' interest on 19 Nov 2026.'
       : 'Nothing is due because the remaining balance is already zero.';
     document.getElementById('interestEntries').textContent = timeline.length + ' entries';
 
@@ -645,6 +700,20 @@
         <div class="item-after"><strong>${entry.change}</strong>$${entry.interest.toFixed(2)} Interest<br>$${entry.monthlyInterest.toFixed(2)} Monthly<br>$${entry.monthlyInterestOnTotalPlusInterest.toFixed(2)} Interest on Total + Interest</div>
       `;
       list.appendChild(li);
+    });
+
+    const hypothecList = document.getElementById('hypothecHistoryList');
+    hypothecList.innerHTML = '';
+    hypothecTimeline.forEach((entry, index) => {
+      const li = document.createElement('li');
+      li.className = 'history-item';
+      li.innerHTML = `
+        <div class="item-index">${index + 1}</div>
+        <div class="item-date"><strong>${entry.date}</strong>${entry.detail}<br>${entry.formula}</div>
+        <div class="item-amount">$${fmt(entry.balance)}<br>Principal after payment</div>
+        <div class="item-after"><strong>${entry.change}</strong>$${entry.interest.toFixed(2)} Hypothec Interest</div>
+      `;
+      hypothecList.appendChild(li);
     });
   }
 
