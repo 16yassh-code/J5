@@ -70,34 +70,7 @@
     };
   }
 
-  function calculateHypothec() {
-    let principal = config.total - payments
-      .filter(payment => payment.date < config.hypothecStart)
-      .reduce((sum, payment) => sum + payment.amount, 0);
-    let anchor = config.hypothecStart;
-    let cumulativeInterest = 0;
-    const rows = [];
-
-    payments.filter(payment => payment.date >= config.hypothecStart).forEach(payment => {
-      const openingBalance = principal;
-      const days = daysBetween(anchor, payment.date);
-      const interest = openingBalance * config.annualRate * days / 365;
-      cumulativeInterest += interest;
-      principal = Math.max(0, principal - payment.amount);
-      anchor = payment.date;
-      rows.push({ ...payment, openingBalance, days, interest, closingBalance: principal, cumulativeInterest });
-    });
-
-    const accruedDays = daysBetween(anchor, config.asOf);
-    const accruedInterest = principal * config.annualRate * accruedDays / 365;
-    cumulativeInterest += accruedInterest;
-    return { rows, openingPrincipal: config.total - payments
-      .filter(payment => payment.date < config.hypothecStart)
-      .reduce((sum, payment) => sum + payment.amount, 0), principal, accruedDays,
-      cumulativeInterest, accruedInterest, totalOutstanding: principal + cumulativeInterest };
-  }
-
   window.J5_FINANCE = Object.freeze({
-    config, payments, calculate, calculateHypothec, daysBetween, formatDate, money, wholeMoney
+    config, payments, calculate, daysBetween, formatDate, money, wholeMoney
   });
 })();

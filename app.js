@@ -1,7 +1,6 @@
 (() => {
   const finance = window.J5_FINANCE;
   const summary = finance.calculate();
-  const hypothec = finance.calculateHypothec();
   const page = document.body.dataset.page;
   const money = finance.money;
   const whole = finance.wholeMoney;
@@ -36,10 +35,6 @@
     setText('interestRate', `${pct.toFixed(1)}% p.a.`);
     setText('formulaRate', `${pct.toFixed(1)}% ÷ 365`);
     setText('formulaText', `Simple interest = opening principal × ${pct.toFixed(1)}% × days ÷ 365. Interest is tracked separately and is not capitalized.`);
-    setText('hypothecInterest', money(hypothec.cumulativeInterest));
-    setText('hypothecPrincipal', whole(hypothec.principal));
-    setText('hypothecStartPrincipal', whole(hypothec.openingPrincipal));
-    setText('hypothecRate', `${pct.toFixed(1)}% p.a.`);
   }
 
   function renderPayments(containerId, limit = Infinity) {
@@ -57,7 +52,7 @@
     return `<td data-label="${label}"${classes ? ` class="${classes}"` : ''}>${value}</td>`;
   }
 
-  function renderAnalysisRows(rows, targetId, isHypothec = false) {
+  function renderAnalysisRows(rows, targetId) {
     const target = document.getElementById(targetId);
     if (!target) return;
     target.innerHTML = rows.map(row => `<tr>
@@ -99,25 +94,10 @@
       <text class="chart-label" x="4" y="15">${whole(max)}</text><text class="chart-label" x="4" y="169">${whole(min)}</text>`;
   }
 
-  function renderHypothecRows() {
-    const tbody = document.getElementById('hypothecRows');
-    if (!tbody) return;
-    tbody.innerHTML = hypothec.rows.map(row => `<tr>
-      ${tableCell(`<strong>${fmtDate(row.date)}</strong>`, 'Date')}
-      ${tableCell(whole(row.openingBalance), 'Opening balance')}
-      ${tableCell(row.days, 'Days')}
-      ${tableCell(money(row.interest), 'Interest', 'money')}
-      ${tableCell(whole(row.closingBalance), 'Closing balance', 'cyan-text')}
-      ${tableCell(money(row.cumulativeInterest), 'Cumulative interest')}
-      ${tableCell(`−${whole(row.amount)}`, 'Payment')}
-    </tr>`).join('');
-  }
-
   renderNav();
   setSummaries();
   renderChart();
   renderPayments('recentPayments', 5);
   renderPayments('allPayments');
   renderAnalysisRows(summary.rows, 'analysisRows');
-  renderHypothecRows();
 })();

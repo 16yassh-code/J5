@@ -43,21 +43,6 @@
         <div class="table-foot"><span><span id="paymentCount">—</span> recorded payment rows</span><span>Interest is added to the outstanding total only; it does not increase principal.</span></div>
       </section>
 
-      <section class="card section-gap">
-        <div class="card-head"><div><div class="subheading">Separate record</div><h2>Hypothec interest from 1 October</h2><p class="card-description" style="margin:6px 0 0">This is an informational view of the same principal during a shorter period. It uses the shared 7.5% rate and is excluded from total outstanding to prevent double-counting.</p></div><span class="pill">Not added to total</span></div>
-        <div class="metric-grid" style="margin:0 0 16px">
-          <article class="metric-card"><div class="metric-label">1 Oct opening principal</div><div class="metric-value" id="hypothecStartPrincipal">—</div><div class="metric-note">After payments before 1 October</div></article>
-          <article class="metric-card"><div class="metric-label">Principal after later payments</div><div class="metric-value" id="hypothecPrincipal">—</div><div class="metric-note">Separate hypothec ledger</div></article>
-          <article class="metric-card"><div class="metric-label">Hypothec interest</div><div class="metric-value" id="hypothecInterest">—</div><div class="metric-note">Displayed separately; excluded above</div></article>
-          <article class="metric-card"><div class="metric-label">Rate</div><div class="metric-value cyan" id="hypothecRate">7.5%</div><div class="metric-note">Same central rate configuration</div></article>
-        </div>
-        <div class="table-wrap mobile-cards">
-          <table class="analysis-table">
-            <thead><tr><th>Date</th><th>Opening balance</th><th>Days</th><th>Interest</th><th>Closing balance</th><th>Cumulative interest</th><th>Payment</th></tr></thead>
-            <tbody id="hypothecRows"></tbody>
-          </table>
-        </div>
-      </section>
     </main>
     <footer class="footer">J5 Finance · Interest rates and payment records come from one shared configuration.</footer>
   </div>

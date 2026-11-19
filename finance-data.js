@@ -3,8 +3,7 @@ window.J5_CONFIG = Object.freeze({
   total: 37000,
   annualRate: 0.075,
   interestStart: '2026-05-18',
-  asOf: '2026-11-19',
-  hypothecStart: '2026-10-01'
+  asOf: '2026-11-19'
 });
 
 window.J5_PAYMENTS = Object.freeze([
