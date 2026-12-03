@@ -3,7 +3,7 @@ window.J5_CONFIG = Object.freeze({
   total: 37000,
   annualRate: 0.075,
   interestStart: '2026-05-18',
-  asOf: '2026-11-19'
+  asOf: '2026-12-03'
 });
 
 window.J5_PAYMENTS = Object.freeze([
@@ -25,5 +25,6 @@ window.J5_PAYMENTS = Object.freeze([
   { date: '2026-10-29', amount: 3000, type: 'Down payment' },
   { date: '2026-11-16', amount: 1700, type: 'Down payment' },
   { date: '2026-11-17', amount: 1100, type: 'Down payment' },
-  { date: '2026-11-19', amount: 700, type: 'Down payment' }
+  { date: '2026-11-19', amount: 700, type: 'Down payment' },
+  { date: '2026-12-03', amount: 2200, type: 'Down payment' }
 ].map(Object.freeze));
